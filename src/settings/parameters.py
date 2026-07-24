@@ -68,4 +68,5 @@ COLUMN_ORDER = [
 
 
 # Archivo de salida
-OUTPUT_FILE_PATH = PROJECT_ROOT / "visual.xlsx"
+VISUAL_TABASCO_FILE_PATH = PROJECT_ROOT / "visual-tabasco.xlsx"
+VISUAL_TELCOS_FILE_PATH = PROJECT_ROOT / "visual-telcos.xlsx"
