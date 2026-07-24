@@ -70,5 +70,5 @@ COLUMN_ORDER = [
 
 
 # Archivo de salida
-VISUAL_TABASCO_FILE_PATH = PROJECT_ROOT / "visual-tabasco.xlsx"
-VISUAL_TELCOS_FILE_PATH = PROJECT_ROOT / "visual-telcos.xlsx"
+VISUAL_TABASCO_FILE_PATH = PROJECT_ROOT / "agenda-tabasco.xlsx"
+VISUAL_TELCOS_FILE_PATH = PROJECT_ROOT / "agenda-telcos.xlsx"
