@@ -1,5 +1,6 @@
 import re
 from collections.abc import Iterable
+from pathlib import Path
 from typing import Any, Literal
 
 import pandas as pd
@@ -179,3 +180,54 @@ def normalize_date(df: pd.DataFrame, column: str, input_format: str) -> pd.DataF
     df[column] = dates.dt.strftime("%d/%m/%Y")
 
     return df
+
+
+def reorder_columns(df: pd.DataFrame, order: list[str]) -> pd.DataFrame:
+
+    return df.loc[:, order]
+
+
+def drop_columns(df: pd.DataFrame, columns_reserve: list[str]) -> pd.DataFrame:
+    """Devuelve un `DataFrame` con solo las columnas a preservar."""
+
+    return df.drop(columns=df.columns.difference(columns_reserve), errors="ignore")
+
+
+def create_file(df: pd.DataFrame, path: Path, datetime_format: str | None = None) -> None:
+    # 1. Dimensiones del DataFrame
+    num_rows, num_columns = df.shape
+
+    # Lista de nombres de columnas para los encabezados de la tabla
+    columns = [{"header": col} for col in df.columns]
+
+    with pd.ExcelWriter(
+        path=path,
+        engine="xlsxwriter",
+        datetime_format=datetime_format,
+    ) as writer:
+        sheet_name = "DATOS"
+
+        # 2. Volcamos los datos empezando en la fila 1 (dejamos la 0 para el encabezado)
+        df.to_excel(
+            excel_writer=writer,
+            sheet_name=sheet_name,
+            index=False,
+            header=False,
+            startrow=1,
+        )
+
+        # 3. Accedemos a los objetos internos de XlsxWriter
+        worksheet = writer.sheets[sheet_name]
+
+        # 4. Creamos la tabla sobre el rango de datos
+        worksheet.add_table(
+            0,
+            0,
+            num_rows,
+            num_columns - 1,
+            {
+                "name": "Datos",
+                "columns": columns,
+                "style": None,
+            },
+        )

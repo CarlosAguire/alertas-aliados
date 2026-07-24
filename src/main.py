@@ -1,6 +1,7 @@
 import sys
 import traceback
 
+from controllers.process import run
 from logs_setup import logging
 from settings.parameters import DATA_FOLDER
 from utils.files import get_excel_files
@@ -10,6 +11,7 @@ def __run() -> None:
     """Función principal que ejecuta el flujo de trabajo del proyecto."""
 
     files_path = get_excel_files(folder_path=DATA_FOLDER)
+    run(files=files_path)
 
 
 if __name__ == "__main__":
