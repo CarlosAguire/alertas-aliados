@@ -1,5 +1,7 @@
 from pathlib import Path
 
+import numpy as np
+
 # Configuración de ruta raíz del proyecto
 THIS_FILE = Path(__file__).resolve()
 PROJECT_ROOT = THIS_FILE.parent.parent.parent
@@ -31,7 +33,7 @@ DISPATCH_TYPES = {
 FILTERS = {
     "exclude": {
         "Estado": "Cancelado",
-        "Subtipo de Cliente (subsegmento)": ["PY", "RE"],
+        "Subtipo de Cliente (subsegmento)": ["PY", "RE", np.nan, None, ""],
     },
 }
 

@@ -58,13 +58,16 @@ def __prepare_file_output(df: pd.DataFrame) -> None:
     df_visual_tabasco = df[df["Aliado"] == "TABASCO"].copy()
 
     # Creamos los archivos de salida
-    create_file(df=df_visual_telcos, path=parameters.VISUAL_TELCOS_FILE_PATH)
-    create_file(df=df_visual_tabasco, path=parameters.VISUAL_TABASCO_FILE_PATH)
+    if not df_visual_telcos.empty:
+        create_file(df=df_visual_telcos, path=parameters.VISUAL_TELCOS_FILE_PATH)
 
-    message = f"Archivo creado: {parameters.VISUAL_TELCOS_FILE_PATH}"
-    logging(message=message, level="INFO")
-    message = f"Archivo creado: {parameters.VISUAL_TABASCO_FILE_PATH}"
-    logging(message=message, level="INFO")
+        message = f"Archivo creado: {parameters.VISUAL_TELCOS_FILE_PATH}"
+        logging(message=message, level="INFO")
+    if not df_visual_tabasco.empty:
+        create_file(df=df_visual_tabasco, path=parameters.VISUAL_TABASCO_FILE_PATH)
+
+        message = f"Archivo creado: {parameters.VISUAL_TABASCO_FILE_PATH}"
+        logging(message=message, level="INFO")
 
 
 def run(files: list[Path]) -> None:
@@ -86,6 +89,12 @@ def run(files: list[Path]) -> None:
             continue
 
         cleaned_dfs_dispatch.append(cleaned_df_dispatch)
+
+    if cleaned_dfs_dispatch == []:
+        message = "No se encontraron alertas para los aliados"
+        logging(message=message, level="INFO")
+
+        return None
 
     # Unimos todos los archivos en uno solo
     unified_df_dispatch = pd.concat(
