@@ -35,7 +35,7 @@ def __prepare_file_output(df: pd.DataFrame) -> None:
     logging(message=message, level="INFO")
 
     # Extraemos la compañía del técnico y la agregamos a la columna Compañia
-    pattern = r"^(?:.+)\s+(\w+)\s*$"
+    pattern = r"^(?:.+)\s+(TABASCO|TELCOS)\s*$"
     mask = df["Técnico"].str.match(pat=pattern, na=False)
     df.loc[mask, "Compañia"] = df.loc[mask, "Técnico"].str.extract(pat=pattern, expand=False)
 
